@@ -4,7 +4,6 @@ These are real engineering issues with scope, acceptance criteria, testing requi
 
 | Issue | Complexity |
 | --- | --- |
-| [Add a paginated Event Viewer web interface](https://github.com/StellarDevTools/stellar-devkit/issues/1) | Medium |
 | [Extract Soroban contract specification entries from WASM](https://github.com/StellarDevTools/stellar-devkit/issues/2) | Large |
 | [Inspect known Soroban storage keys and TTL metadata](https://github.com/StellarDevTools/stellar-devkit/issues/3) | Large |
 | [Decode transaction metadata v4 and fee-bump inner results](https://github.com/StellarDevTools/stellar-devkit/issues/4) | Large |

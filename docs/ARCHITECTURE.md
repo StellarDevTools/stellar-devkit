@@ -19,4 +19,4 @@ SDK v13 returns parsed XDR objects. Serialization belongs in the shared packages
 
 Doctor parses local TOML and optionally invokes fixed --version probes through execFileSync with timeouts. It does not execute Cargo build/test, evaluate project scripts, or follow arbitrary workspace members. MCP disables executable probes.
 
-The UI package is a placeholder. Queuing, global rate limiting, storage enumeration, contract specification extraction and browser E2E infrastructure are not implemented. See the public backlog rather than treating earlier phase plans as an implementation specification.
+Shared UI components live inside `apps/web/src/components`; there is no separate UI package. Queuing, global rate limiting, storage enumeration, contract specification extraction and browser E2E infrastructure are not implemented. See the public backlog rather than treating earlier phase plans as an implementation specification.

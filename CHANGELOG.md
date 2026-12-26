@@ -1,38 +1,29 @@
 # Changelog
 
-## [Unreleased] - 2026-11-03
+## [Unreleased]
 
 ### Added
-- **Event Viewer Web Interface**: Implemented full web UI for contract event viewing (`apps/web/src/app/tools/events/page.tsx`)
-- **7 New Contributor Issues**: Added high-value contributor issues (Medium-High complexity) in `docs/WAVE_ISSUES_SUBSTANTIAL.md`:
-  - Transaction Simulation Web UI
-  - Contract Specification Extraction
-  - Storage Key Inspection with TTL
-  - Error Recovery Guidance System
-  - Account History Viewer
-  - Real-time RPC Health Monitoring Dashboard  
-  - Contract Deployment Verification Tool
-- **Enhanced Documentation**: Improved README with concrete use cases and clearer positioning
+- Web: shared header with navigation and a light/dark theme toggle, skip link, and a shared component set (`apps/web/src/components`) used by every tool page.
+- Web: "Try an example" buttons, inline input validation with accessible error messages, copy buttons, decoded event topics and values, and "Load more" pagination in the Event Viewer.
+- Web: mainnet option on the Contract, Transaction, Event and RPC Health tools when an RPC URL is supplied.
+- Web: component and validation tests (25 tests), and CLI command tests for `explain`, `xdr decode` and `contract`.
+- Core: Contract Inspector detects Stellar Asset Contracts (`executable: "stellar_asset"`).
+- Docs: screenshots, runnable example output and a rewritten README; current dependency audit.
+- CI: fails on critical dependency advisories.
 
 ### Changed
-- **Security Upgrades**: 
-  - Upgraded Vitest from ^1.2.0 → ^5.1.0 (resolves CRITICAL vulnerabilities CVE-2025-xxxx)
-  - Upgraded @types/node from ^20.11.0 → ^22.0.0 (peer dependency compatibility)
-  - MCP SDK already at 1.24.0 (DNS rebinding fix verified)
-- **Node.js Version Alignment**: Engines requirement now properly reflects Node.js 22 baseline (PR #85)
-- **GitHub Action Input Validation**: Strict boolean validation for fail-on-error and check-tools (PR #87)
+- Home page copy now describes what the tool does instead of internal phase status.
+- Project Doctor on the tools page is shown as CLI only and no longer links to a missing page.
+- Dependencies: Next.js to 15.5.31, `next-themes` to 0.4, and `pnpm.overrides` for patched transitive packages. `pnpm audit` went from 71 advisories (3 critical) to 16 (0 critical). Details in `docs/DEPENDENCY_AUDIT.md`.
 
 ### Fixed
-- Event Viewer now available in web interface (was CLI/MCP only)
-- All dependency peer warnings resolved
-- Build passes with upgraded dependencies
+- Contract Inspector failed with "Cannot destructure property 'length'" on Stellar Asset Contracts because it tried to fetch WASM that does not exist.
+- Re-enabled the RPC health tests that were skipped. The mock now uses a constructible class, which Vitest 5 requires.
+- The Event Viewer page showed raw base64 topics instead of decoded values.
 
-### Security
-- **Resolved all CRITICAL severity vulnerabilities** from prior dependency audit
-- Vitest UI Server arbitrary file read/execute vulnerability patched
-- Tinypool prototype pollution RCE vulnerability patched
-- MCP SDK DNS rebinding protection verified (stdio transport unaffected)
-
+### Removed
+- Unused placeholder `packages/ui`. Shared components live in the web app.
+- Historical phase reports, planning documents and issue-draft files under `docs/`. They remain in Git history.
 ## [0.1.0] - 2026-10-07
 
 ### Added

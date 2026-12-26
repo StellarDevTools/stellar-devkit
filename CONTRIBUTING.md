@@ -32,10 +32,9 @@ Run one package's tests with `pnpm --filter @stellar-devkit/core test`; use `pnp
 - `core`: read-only account, RPC, XDR, contract, transaction, event and simulation APIs.
 - `diagnostics`: local filesystem/tool diagnostics; browser-safe error-registry subpath.
 - `cli`: argument parsing and output presentation.
-- `apps/web`: browser forms using shared APIs, not duplicate inspection logic.
+- `apps/web`: browser forms using shared APIs, not duplicate inspection logic. Shared form and result components live in `apps/web/src/components`; tool pages should use them instead of ad hoc markup.
 - `integrations/mcp`: tool schemas, runtime validation and protocol dispatch.
 - `integrations/github-action`: Doctor inputs, annotations, JSON output and failure policy.
-- `ui`: reserved shared UI package; currently a placeholder.
 
 ## Adding a tool
 
