@@ -71,3 +71,9 @@ Thumbs.db
 
 # GitHub executes the checked-in Action bundle without installing dependencies.
 !integrations/github-action/dist/
+
+# Local AI assistant state
+.claude/
+.kilo/
+.kiro/
+*.tsbuildinfo

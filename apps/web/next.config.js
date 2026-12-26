@@ -5,7 +5,6 @@ const nextConfig = {
     '@stellar-devkit/core',
     '@stellar-devkit/diagnostics',
     '@stellar-devkit/stellar',
-    '@stellar-devkit/ui',
   ],
   eslint: {
     ignoreDuringBuilds: false,

@@ -1,210 +1,149 @@
 'use client';
 
-/**
- * Contract Inspector Page
- *
- * Inspect Soroban contracts
- */
-
 import { useState } from 'react';
-import { inspectContract, type ContractInspectResult, type NetworkType } from '@stellar-devkit/core';
+import { inspectContract, type ContractInspectResult } from '@stellar-devkit/core';
+import { ToolPage } from '@/components/tool-page';
+import { Button, ExampleButtons, NetworkSelect, TextField, type Network } from '@/components/form';
+import { EndpointField, endpointError } from '@/components/endpoint-field';
+import { Alert, Card, DefinitionList, KeyValue } from '@/components/results';
+import { EXAMPLE_TESTNET_CONTRACT_ID } from '@/lib/examples';
+import { isContractId } from '@/lib/validation';
 
 export default function ContractInspectorPage() {
-  const [network, setNetwork] = useState<NetworkType>('testnet');
+  const [network, setNetwork] = useState<Network>('testnet');
   const [contractId, setContractId] = useState('');
-  const [customRpcUrl, setCustomRpcUrl] = useState('');
-  const [isInspecting, setIsInspecting] = useState(false);
+  const [rpcUrl, setRpcUrl] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [touched, setTouched] = useState(false);
   const [result, setResult] = useState<ContractInspectResult | null>(null);
 
-  const handleInspect = async () => {
-    if (!contractId.trim()) {
-      return;
-    }
+  const idError = !contractId.trim()
+    ? 'Enter a contract ID.'
+    : !isContractId(contractId)
+      ? 'Contract IDs start with C and are 56 characters long.'
+      : null;
 
-    setIsInspecting(true);
+  const inspect = async (id = contractId, net = network) => {
+    setTouched(true);
+    if (!isContractId(id) || endpointError(rpcUrl, net, true)) return;
+    setLoading(true);
     setResult(null);
-
     try {
-      const inspectResult = await inspectContract(contractId.trim(), {
-        network,
-        customRpcUrl: customRpcUrl.trim() || undefined,
-      });
-      setResult(inspectResult);
+      setResult(
+        await inspectContract(id.trim(), {
+          network: net,
+          customRpcUrl: rpcUrl.trim() || undefined,
+        })
+      );
     } catch (error) {
       setResult({
         success: false,
-        network,
-        contractId: contractId.trim(),
-        error: error instanceof Error ? error.message : 'Unknown error',
+        network: net,
+        contractId: id.trim(),
+        error: error instanceof Error ? error.message : 'Unexpected error',
       });
     } finally {
-      setIsInspecting(false);
+      setLoading(false);
     }
   };
 
-  const handleClear = () => {
-    setResult(null);
-    setContractId('');
-    setCustomRpcUrl('');
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !isInspecting && contractId.trim()) {
-      handleInspect();
-    }
-  };
+  const details = result?.success ? result.details : undefined;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
-            Contract Inspector
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            Inspect deployed Soroban contracts including WASM information
-          </p>
-        </div>
-
-        {/* Input Section */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6">
-          <div className="mb-4">
-            <label
-              htmlFor="contractId"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
-              Contract ID
-            </label>
-            <input
-              id="contractId"
-              type="text"
+    <ToolPage
+      title="Contract Inspector"
+      description="Read a deployed Soroban contract's WASM hash, size and ledger information without needing its source."
+    >
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void inspect();
+        }}
+        noValidate
+      >
+        <Card>
+          <div className="space-y-4">
+            <TextField
+              label="Contract ID"
+              mono
               value={contractId}
-              onChange={(e) => setContractId(e.target.value)}
-              onKeyDown={handleKeyDown}
+              onChange={(event) => setContractId(event.target.value)}
               placeholder="C..."
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
-              disabled={isInspecting}
+              disabled={loading}
+              error={touched ? idError : null}
             />
-          </div>
-
-          <div className="mb-4">
-            <label
-              htmlFor="network"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
-              Network
-            </label>
-            <select
-              id="network"
-              value={network}
-              onChange={(e) => setNetwork(e.target.value as NetworkType)}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              disabled={isInspecting}
-            >
-              <option value="testnet">Testnet</option>
-              <option value="mainnet">Mainnet</option>
-              <option value="futurenet">Futurenet</option>
-            </select>
-          </div>
-
-          <div className="mb-4">
-            <label
-              htmlFor="customRpc"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
-              Custom RPC URL (optional)
-            </label>
-            <input
-              id="customRpc"
-              type="text"
-              value={customRpcUrl}
-              onChange={(e) => setCustomRpcUrl(e.target.value)}
-              onKeyDown={handleKeyDown}
+            <NetworkSelect value={network} onChange={setNetwork} disabled={loading} />
+            <EndpointField
+              label="RPC URL"
+              value={rpcUrl}
+              onChange={setRpcUrl}
+              network={network}
               placeholder="https://soroban-testnet.stellar.org"
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
-              disabled={isInspecting}
+              disabled={loading}
+              touched={touched}
             />
+            <ExampleButtons
+              examples={[
+                {
+                  label: 'Native XLM contract (testnet)',
+                  onSelect: () => {
+                    setContractId(EXAMPLE_TESTNET_CONTRACT_ID);
+                    setNetwork('testnet');
+                    void inspect(EXAMPLE_TESTNET_CONTRACT_ID, 'testnet');
+                  },
+                },
+              ]}
+            />
+            <div className="flex gap-3">
+              <Button type="submit" loading={loading}>
+                {loading ? 'Inspecting' : 'Inspect contract'}
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={loading}
+                onClick={() => {
+                  setResult(null);
+                  setContractId('');
+                  setRpcUrl('');
+                  setTouched(false);
+                }}
+              >
+                Clear
+              </Button>
+            </div>
           </div>
+        </Card>
+      </form>
 
-          <div className="flex gap-3">
-            <button
-              onClick={handleInspect}
-              disabled={isInspecting || !contractId.trim()}
-              className="flex-1 px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium"
-            >
-              {isInspecting ? 'Inspecting...' : 'Inspect Contract'}
-            </button>
-            <button
-              onClick={handleClear}
-              disabled={isInspecting}
-              className="px-6 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
-            >
-              Clear
-            </button>
-          </div>
-        </div>
+      {result && !result.success && <Alert title="Could not inspect this contract">{result.error}</Alert>}
 
-        {/* Results Section */}
-        {result && (
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-            {!result.success ? (
-              <div className="text-center py-8">
-                <div className="text-red-600 dark:text-red-400 text-lg font-semibold mb-2">
-                  Error
-                </div>
-                <p className="text-gray-700 dark:text-gray-300">{result.error}</p>
-              </div>
+      {details && (
+        <Card title="Contract">
+          <DefinitionList>
+            <KeyValue label="Contract ID" value={details.contractId} mono copyable={details.contractId} />
+            {details.wasmInfo ? (
+              <>
+                <KeyValue label="WASM size" value={`${details.wasmInfo.size.toLocaleString()} bytes`} />
+                <KeyValue label="WASM hash (SHA-256)" value={details.wasmInfo.hash} mono copyable={details.wasmInfo.hash} />
+              </>
             ) : (
-              <div className="space-y-6">
-                {/* Contract Info */}
-                <div>
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">
-                    Contract Information
-                  </h2>
-                  <div className="bg-gray-50 dark:bg-gray-900 rounded p-4 space-y-2">
-                    <div className="flex justify-between items-start">
-                      <span className="text-gray-600 dark:text-gray-400">Contract ID:</span>
-                      <span className="font-mono text-sm text-gray-900 dark:text-gray-100 break-all text-right ml-4">
-                        {result.details!.contractId}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600 dark:text-gray-400">Status:</span>
-                      <span className="text-green-600 dark:text-green-400 font-semibold">
-                        Deployed
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* WASM Info */}
-                {result.details!.wasmInfo && (
-                  <div>
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">
-                      WASM Information
-                    </h2>
-                    <div className="bg-gray-50 dark:bg-gray-900 rounded p-4 space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-600 dark:text-gray-400">Size:</span>
-                        <span className="font-mono text-gray-900 dark:text-gray-100">
-                          {result.details!.wasmInfo.size.toLocaleString()} bytes
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-gray-600 dark:text-gray-400">Hash:</span>
-                        <span className="font-mono text-xs text-gray-900 dark:text-gray-100 break-all text-right ml-4">
-                          {result.details!.wasmInfo.hash}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <KeyValue
+                label="Executable"
+                value="Stellar Asset Contract (built into the host, so there is no WASM)"
+              />
             )}
-          </div>
-        )}
-      </div>
-    </div>
+            {details.lastModifiedLedger !== undefined && (
+              <KeyValue label="Last modified ledger" value={details.lastModifiedLedger} mono />
+            )}
+            {details.liveUntilLedger !== undefined && (
+              <KeyValue label="Live until ledger (TTL)" value={details.liveUntilLedger} mono />
+            )}
+          </DefinitionList>
+          <p className="mt-3 text-xs text-muted-foreground">
+            The last modified ledger is when the instance was most recently changed, not when it was deployed.
+          </p>
+        </Card>
+      )}
+    </ToolPage>
   );
 }

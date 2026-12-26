@@ -9,25 +9,29 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "clean": "rm -rf .next out"
   },
   "dependencies": {
     "@stellar-devkit/core": "workspace:*",
     "@stellar-devkit/diagnostics": "workspace:*",
     "@stellar-devkit/stellar": "workspace:*",
-    "@stellar-devkit/ui": "workspace:*",
-    "next": "^15.0.0",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "next-themes": "^0.2.1"
+    "next-themes": "^0.4.6"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/dom": "^10.4.0",
     "@types/node": "^22.0.0",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.17",
     "postcss": "^8.4.33",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5.3.0"
+    "jsdom": "^26.1.0",
+    "typescript": "^5.3.0",
+    "vitest": "^5.1.0"
   }
 }
