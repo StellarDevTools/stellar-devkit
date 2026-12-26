@@ -1,96 +1,148 @@
 import Link from 'next/link';
 import { TOOLS } from '@/lib/tools';
+import { Hero3D } from '@/components/hero-3d';
+import { TerminalDemo } from '@/components/terminal-demo';
+import { Reveal, Stagger, StaggerItem, TiltCard } from '@/components/motion';
+import { ToolIcon } from '@/components/tool-icon';
 
-const FEATURED = ['/tools/transaction', '/tools/errors', '/tools/xdr'];
+const FEATURED = ['/tools/transaction', '/tools/errors', '/tools/xdr', '/tools/simulate'];
+
+const STATS = [
+  { value: '8', label: 'inspection tools' },
+  { value: '4', label: 'interfaces: web, CLI, MCP, Action' },
+  { value: '0', label: 'keys, wallets or sign-ups' },
+];
+
+const STEPS = [
+  { title: 'Paste', body: 'A transaction hash, XDR blob, contract ID or the error message you are stuck on.' },
+  { title: 'Inspect', body: 'DevKit queries public RPC and Horizon endpoints straight from your browser or terminal.' },
+  { title: 'Understand', body: 'Get decoded operations, events, fees and a plain explanation of what went wrong.' },
+];
 
 export default function HomePage() {
   const featured = TOOLS.filter((tool) => FEATURED.includes(tool.href));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-14 px-4 py-14">
-      <section className="space-y-5 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          Find out why your Stellar transaction failed
-        </h1>
-        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-          Read-only inspection and diagnostics for Stellar and Soroban. Decode
-          XDR, explain contract errors and inspect transactions, contracts,
-          accounts and events. No wallet, no keys, no sign-up.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            href="/tools"
-            className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
-          >
-            Open the tools
-          </Link>
-          <a
-            href="https://github.com/StellarDevTools/stellar-devkit"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-md border border-border px-5 py-2.5 text-sm font-medium hover:bg-secondary"
-          >
-            View on GitHub
-          </a>
+    <div className="relative overflow-hidden">
+      <section className="relative isolate">
+        <div className="aurora" />
+        <div className="grid-fade absolute inset-0 -z-10" />
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-16 md:grid-cols-2 md:pt-24">
+          <div className="space-y-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+              Read-only. No keys, ever.
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+              See why your Stellar transaction <span className="text-gradient">failed</span>
+            </h1>
+            <p className="max-w-xl text-lg text-muted-foreground">
+              Decode XDR, explain Soroban errors, simulate contract calls and inspect transactions,
+              contracts, accounts and events. In your browser, your terminal, your CI or your AI assistant.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/tools"
+                className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:shadow-primary/50 active:translate-y-0"
+              >
+                Open the tools
+              </Link>
+              <a
+                href="https://github.com/StellarDevTools/stellar-devkit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-border bg-card/60 px-6 py-3 text-sm font-semibold backdrop-blur transition hover:-translate-y-0.5 hover:border-primary active:translate-y-0"
+              >
+                View on GitHub
+              </a>
+            </div>
+          </div>
+          <div className="relative h-[320px] md:h-[440px]">
+            <Hero3D className="absolute inset-0" />
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="start-here" className="space-y-4">
-        <h2 id="start-here" className="text-2xl font-semibold">
-          Start here
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {featured.map((tool) => (
+      <div className="mx-auto max-w-6xl space-y-24 px-4 pb-24">
+        <Reveal>
+          <TerminalDemo />
+        </Reveal>
+
+        <Reveal>
+          <dl className="grid gap-6 text-center sm:grid-cols-3">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-gradient text-5xl font-bold">{stat.value}</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <section aria-labelledby="start-here" className="space-y-6">
+          <Reveal>
+            <h2 id="start-here" className="text-3xl font-bold tracking-tight">
+              Start with the lookup you need
+            </h2>
+          </Reveal>
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((tool) => (
+              <StaggerItem key={tool.href}>
+                <Link href={tool.href} className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <TiltCard className="p-5">
+                    <span className="mb-3 inline-flex rounded-lg bg-primary/15 p-2 text-primary">
+                      <ToolIcon href={tool.href} />
+                    </span>
+                    <h3 className="font-semibold">{tool.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{tool.description}</p>
+                  </TiltCard>
+                </Link>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+
+        <section aria-labelledby="how" className="space-y-6">
+          <Reveal>
+            <h2 id="how" className="text-3xl font-bold tracking-tight">
+              How it works
+            </h2>
+          </Reveal>
+          <Stagger as="div" className="grid gap-5 md:grid-cols-3">
+            {STEPS.map((step, index) => (
+              <StaggerItem key={step.title}>
+                <div className="h-full rounded-xl border border-border bg-card p-6">
+                  <span className="text-gradient text-4xl font-bold">0{index + 1}</span>
+                  <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+
+        <Reveal>
+          <section
+            aria-labelledby="cta"
+            className="relative overflow-hidden rounded-2xl border border-border bg-card p-10 text-center"
+          >
+            <div className="aurora opacity-60" />
+            <h2 id="cta" className="text-3xl font-bold tracking-tight">
+              Debug with certainty, not guesswork
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+              Requests go straight from your browser to the public Stellar endpoints you choose.
+              Nothing is signed, submitted or stored on a server.
+            </p>
             <Link
-              key={tool.href}
-              href={tool.href}
-              className="rounded-lg border border-border p-5 transition-colors hover:border-primary"
+              href="/tools"
+              className="mt-6 inline-block rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition hover:-translate-y-0.5"
             >
-              <h3 className="font-semibold">{tool.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{tool.description}</p>
+              Try it now
             </Link>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="interfaces" className="space-y-4">
-        <h2 id="interfaces" className="text-2xl font-semibold">
-          One core, four interfaces
-        </h2>
-        <p className="text-muted-foreground">
-          The same inspection code runs in this web app, a command line tool,
-          an MCP server for AI assistants, and a GitHub Action that checks
-          Soroban projects on every pull request.
-        </p>
-        <pre className="overflow-x-auto rounded-lg border border-border bg-secondary p-4 font-mono text-sm">
-{`stellar-dev explain "Error(Auth, InvalidAction)"
-stellar-dev contract <CONTRACT_ID> --network testnet
-stellar-dev doctor ./my-contract`}
-        </pre>
-        <p className="text-sm text-muted-foreground">
-          The CLI is run from a source checkout for now. See the{' '}
-          <a
-            href="https://github.com/StellarDevTools/stellar-devkit#quickstart"
-            className="underline underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            quickstart
-          </a>
-          .
-        </p>
-      </section>
-
-      <section aria-labelledby="safety" className="rounded-lg border border-border p-6">
-        <h2 id="safety" className="text-xl font-semibold">
-          Read-only by design
-        </h2>
-        <p className="mt-2 text-muted-foreground">
-          Requests go straight from your browser to the public Stellar RPC and
-          Horizon endpoints you select. Nothing here signs or submits a
-          transaction, and nothing is stored on a server.
-        </p>
-      </section>
+          </section>
+        </Reveal>
+      </div>
     </div>
   );
 }

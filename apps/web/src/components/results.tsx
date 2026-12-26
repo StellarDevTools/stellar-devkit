@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { motion } from 'motion/react';
 import { Button } from './form';
 
 export function Card({
@@ -14,7 +15,12 @@ export function Card({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
+    <motion.section
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-border bg-card/80 p-5 shadow-sm backdrop-blur"
+    >
       {(title || action) && (
         <div className="mb-3 flex items-center justify-between gap-3">
           {title && <h2 className="text-lg font-semibold">{title}</h2>}
@@ -22,7 +28,7 @@ export function Card({
         </div>
       )}
       {children}
-    </section>
+    </motion.section>
   );
 }
 
@@ -83,13 +89,16 @@ export function Alert({
   children: ReactNode;
 }) {
   return (
-    <div
+    <motion.div
       role={tone === 'danger' ? 'alert' : 'status'}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0, ...(tone === 'danger' ? { x: [0, -6, 6, -3, 3, 0] } : {}) }}
+      transition={{ duration: 0.45 }}
       className={`rounded-md border p-4 text-sm ${toneClass[tone]}`}
     >
       {title && <p className="mb-1 font-semibold">{title}</p>}
       <div className="break-words">{children}</div>
-    </div>
+    </motion.div>
   );
 }
 

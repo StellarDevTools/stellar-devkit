@@ -13,24 +13,28 @@
     "clean": "rm -rf .next out"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@stellar-devkit/core": "workspace:*",
     "@stellar-devkit/diagnostics": "workspace:*",
     "@stellar-devkit/stellar": "workspace:*",
+    "motion": "^15.0.3",
     "next": "^15.5.31",
+    "next-themes": "^0.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "next-themes": "^0.4.6"
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@testing-library/react": "^16.3.0",
     "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
     "autoprefixer": "^10.4.17",
+    "jsdom": "^26.1.0",
     "postcss": "^8.4.33",
     "tailwindcss": "^3.4.1",
-    "jsdom": "^26.1.0",
     "typescript": "^5.3.0",
     "vitest": "^5.1.0"
   }
