@@ -6,7 +6,7 @@ import {
   xdr,
 } from '@stellar/stellar-sdk';
 
-export const version = '0.0.1';
+export const version = '0.1.0';
 export * from './errors';
 export type Network = 'testnet' | 'futurenet' | 'mainnet' | 'custom';
 export const RPC_ENDPOINTS = {

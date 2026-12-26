@@ -7,6 +7,7 @@
  */
 
 import { Command } from 'commander';
+import { version } from '../src/index';
 import {
   createXDRCommand,
   createRPCCommand,
@@ -26,7 +27,7 @@ program
   .description(
     'Developer toolbox for building, inspecting, and debugging Stellar/Soroban applications'
   )
-  .version('0.0.1');
+  .version(version);
 
 // Add commands
 program.addCommand(createXDRCommand());

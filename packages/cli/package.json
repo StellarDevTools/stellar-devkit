@@ -1,6 +1,6 @@
 {
   "name": "@stellar-devkit/cli",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "CLI for Stellar DevKit",
   "bin": {
     "stellar-dev": "./dist/stellar-dev.mjs"
