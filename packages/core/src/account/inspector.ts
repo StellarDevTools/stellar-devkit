@@ -5,6 +5,7 @@
  */
 
 import * as StellarSdk from '@stellar/stellar-sdk';
+import { validateEndpoint } from '@stellar-devkit/stellar';
 import type {
   AccountInspectOptions,
   AccountInspectResult,
@@ -56,6 +57,7 @@ export async function inspectAccount(
   }
 
   try {
+    validateEndpoint(horizonUrl);
     // Create Horizon server instance
     const server = new StellarSdk.Horizon.Server(horizonUrl, {
       allowHttp: horizonUrl.startsWith('http://'),
