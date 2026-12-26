@@ -7,7 +7,9 @@ Read-only inspection and diagnostics for Stellar and Soroban. Paste a transactio
 
 [Live web app](https://stellar-devkit-eta.vercel.app) | [CLI reference](docs/CLI.md) | [API](docs/API.md) | [Architecture](docs/ARCHITECTURE.md) | [Roadmap](ROADMAP.md)
 
-![Stellar DevKit tools page](docs/images/tools.png)
+![Stellar DevKit home page with an interactive 3D hero](docs/images/home-dark.png)
+
+![Stellar DevKit tools page](docs/images/tools-dark.png)
 
 ## The problem
 
