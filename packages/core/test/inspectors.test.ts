@@ -1,6 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import {
   Account,
+  Address,
   Contract,
   Networks,
   Operation,
@@ -45,6 +46,34 @@ it('computes a SHA-256 WASM hash and reports modification/TTL ledgers', async ()
       liveUntilLedger: 100,
     },
   });
+});
+it('reports Stellar Asset Contracts without fetching WASM', async () => {
+  const entry = xdr.LedgerEntryData.contractData(
+    new xdr.ContractDataEntry({
+      ext: new xdr.ExtensionPoint(0),
+      contract: Address.fromString(id).toScAddress(),
+      key: xdr.ScVal.scvLedgerKeyContractInstance(),
+      durability: xdr.ContractDataDurability.persistent(),
+      val: xdr.ScVal.scvContractInstance(
+        new xdr.ScContractInstance({
+          executable: xdr.ContractExecutable.contractExecutableStellarAsset(),
+          storage: null,
+        })
+      ),
+    })
+  );
+  server.getContractData.mockResolvedValue({
+    val: entry,
+    lastModifiedLedgerSeq: 5,
+    liveUntilLedgerSeq: 50,
+  });
+  const result = await inspectContract(id);
+  expect(result).toMatchObject({
+    success: true,
+    details: { executable: 'stellar_asset', liveUntilLedger: 50 },
+  });
+  expect(result.details?.wasmInfo).toBeUndefined();
+  expect(server.getContractWasmByContractId).not.toHaveBeenCalled();
 });
 it('rejects invalid contract IDs without RPC', async () => {
   expect((await inspectContract('CINVALID')).success).toBe(false);

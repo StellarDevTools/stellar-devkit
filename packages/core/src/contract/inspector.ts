@@ -44,17 +44,21 @@ export async function inspectContract(
 
   try {
     const server = createRpcServer(network, options.customRpcUrl);
-    // Fetch contract WASM bytecode
-    const wasmBuffer = await withRpcTimeout(
-      server.getContractWasmByContractId(trimmedContractId)
-    );
-
     const instance = await withRpcTimeout(
       server.getContractData(
         trimmedContractId,
         StellarSdk.xdr.ScVal.scvLedgerKeyContractInstance()
       )
     );
+
+    // Stellar Asset Contracts are built into the host and have no WASM to fetch.
+    const executable = readExecutableType(instance);
+    const wasmBuffer =
+      executable === 'stellar_asset'
+        ? undefined
+        : await withRpcTimeout(
+            server.getContractWasmByContractId(trimmedContractId)
+          );
 
     return {
       success: true,
@@ -65,10 +69,13 @@ export async function inspectContract(
         exists: true,
         lastModifiedLedger: instance.lastModifiedLedgerSeq,
         liveUntilLedger: instance.liveUntilLedgerSeq,
-        wasmInfo: {
-          size: wasmBuffer.length,
-          hash: StellarSdk.hash(wasmBuffer).toString('hex'),
-        },
+        executable: executable ?? 'wasm',
+        wasmInfo: wasmBuffer
+          ? {
+              size: wasmBuffer.length,
+              hash: StellarSdk.hash(wasmBuffer).toString('hex'),
+            }
+          : undefined,
       },
     };
   } catch (error: any) {
@@ -94,6 +101,31 @@ export async function inspectContract(
       error: safeErrorContext(error.message || 'Failed to inspect contract'),
     };
   }
+}
+
+/**
+ * Read the executable kind from a contract instance ledger entry.
+ * Returns undefined when the entry shape is not available.
+ */
+function readExecutableType(
+  instance: unknown
+): 'wasm' | 'stellar_asset' | undefined {
+  try {
+    const entry = instance as {
+      val: StellarSdk.xdr.LedgerEntryData;
+    };
+    const kind = entry.val
+      .contractData()
+      .val()
+      .instance()
+      .executable()
+      .switch().name;
+    if (kind === 'contractExecutableStellarAsset') return 'stellar_asset';
+    if (kind === 'contractExecutableWasm') return 'wasm';
+  } catch {
+    // Fall through: treat unknown shapes as WASM-backed.
+  }
+  return undefined;
 }
 
 /**

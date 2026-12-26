@@ -55,6 +55,9 @@ function displayContractInfo(result: Awaited<ReturnType<typeof inspectContract>>
   console.log(chalk.green('✓'), chalk.bold('Contract Found'));
   console.log();
 
+  if (result.details.executable === 'stellar_asset') {
+    console.log(chalk.bold('Executable:'), 'Stellar Asset Contract (built into the host, no WASM)');
+  }
   if (result.details.wasmInfo) {
     console.log(chalk.bold('WASM Information:'));
     console.log('  Size:', chalk.cyan(`${result.details.wasmInfo.size.toLocaleString()} bytes`));

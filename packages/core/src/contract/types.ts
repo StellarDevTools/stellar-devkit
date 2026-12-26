@@ -18,6 +18,8 @@ export interface ContractWasmInfo {
 
 export interface ContractDetails {
   contractId: string;
+  /** `stellar_asset` contracts are built into the host and have no WASM. */
+  executable?: 'wasm' | 'stellar_asset';
   wasmInfo?: ContractWasmInfo;
   exists: boolean;
   lastModifiedLedger?: number;
