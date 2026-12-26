@@ -4,21 +4,34 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { checkRPCHealth, getDefaultEndpoint, isValidEndpoint } from '../../src/network/rpc-health';
-import * as StellarSdk from '@stellar/stellar-sdk';
 
-// Mock the Stellar SDK
+// `rpc.Server` is instantiated with `new`, so the mock must be a real class.
+// Behaviour is swapped per test through `serverMock`.
+type ServerImpl = {
+  getHealth: (...args: any[]) => any;
+  getLatestLedger: (...args: any[]) => any;
+};
+
+const serverMock = vi.hoisted(() => ({
+  current: {} as { getHealth: (...a: any[]) => any; getLatestLedger: (...a: any[]) => any },
+}));
+
 vi.mock('@stellar/stellar-sdk', async () => {
   const actual = await vi.importActual<typeof import('@stellar/stellar-sdk')>('@stellar/stellar-sdk');
-  return {
-    ...actual,
-    rpc: {
-      Server: vi.fn().mockImplementation((url: string) => ({
-        getHealth: vi.fn(),
-        getLatestLedger: vi.fn(),
-      })),
-    },
-  };
+  class MockServer {
+    getHealth(...args: unknown[]) {
+      return serverMock.current.getHealth(...args);
+    }
+    getLatestLedger(...args: unknown[]) {
+      return serverMock.current.getLatestLedger(...args);
+    }
+  }
+  return { ...actual, rpc: { ...actual.rpc, Server: MockServer } };
 });
+
+function useServer(impl: ServerImpl) {
+  serverMock.current = impl;
+}
 
 describe('RPC Health Checker', () => {
   beforeEach(() => {
@@ -64,7 +77,7 @@ describe('RPC Health Checker', () => {
     });
   });
 
-  describe.skip('checkRPCHealth', () => {
+  describe('checkRPCHealth', () => {
     it('should require custom endpoint for mainnet', async () => {
       const result = await checkRPCHealth({ network: 'mainnet' });
 
@@ -90,10 +103,7 @@ describe('RPC Health Checker', () => {
         protocolVersion: 20,
       });
 
-      vi.mocked(StellarSdk.rpc.Server).mockImplementation((url: string) => ({
-        getHealth: mockGetHealth,
-        getLatestLedger: mockGetLatestLedger,
-      }) as any);
+      useServer({ getHealth: mockGetHealth, getLatestLedger: mockGetLatestLedger });
 
       const result = await checkRPCHealth({ network: 'testnet' });
 
@@ -112,10 +122,7 @@ describe('RPC Health Checker', () => {
       const mockGetHealth = vi.fn().mockResolvedValue({ status: 'degraded' });
       const mockGetLatestLedger = vi.fn();
 
-      vi.mocked(StellarSdk.rpc.Server).mockImplementation((url: string) => ({
-        getHealth: mockGetHealth,
-        getLatestLedger: mockGetLatestLedger,
-      }) as any);
+      useServer({ getHealth: mockGetHealth, getLatestLedger: mockGetLatestLedger });
 
       const result = await checkRPCHealth({ network: 'testnet' });
 
@@ -130,10 +137,7 @@ describe('RPC Health Checker', () => {
         protocolVersion: 20,
       });
 
-      vi.mocked(StellarSdk.rpc.Server).mockImplementation((url: string) => ({
-        getHealth: mockGetHealth,
-        getLatestLedger: mockGetLatestLedger,
-      }) as any);
+      useServer({ getHealth: mockGetHealth, getLatestLedger: mockGetLatestLedger });
 
       const result = await checkRPCHealth({ network: 'testnet' });
 
@@ -148,7 +152,7 @@ describe('RPC Health Checker', () => {
         getLatestLedger: vi.fn().mockRejectedValue(new Error('Network error')),
       };
 
-      (StellarSdk.rpc.Server as any).mockImplementation(() => mockServer);
+      useServer(mockServer);
 
       const result = await checkRPCHealth({ network: 'testnet' });
 
@@ -164,10 +168,7 @@ describe('RPC Health Checker', () => {
       );
       const mockGetLatestLedger = vi.fn();
 
-      vi.mocked(StellarSdk.rpc.Server).mockImplementation((url: string) => ({
-        getHealth: mockGetHealth,
-        getLatestLedger: mockGetLatestLedger,
-      }) as any);
+      useServer({ getHealth: mockGetHealth, getLatestLedger: mockGetLatestLedger });
 
       const result = await checkRPCHealth({ network: 'testnet', timeout: 100 });
 
@@ -183,10 +184,7 @@ describe('RPC Health Checker', () => {
         protocolVersion: 20,
       });
 
-      vi.mocked(StellarSdk.rpc.Server).mockImplementation((url: string) => ({
-        getHealth: mockGetHealth,
-        getLatestLedger: mockGetLatestLedger,
-      }) as any);
+      useServer({ getHealth: mockGetHealth, getLatestLedger: mockGetLatestLedger });
 
       const customEndpoint = 'https://custom-rpc.example.com';
       const result = await checkRPCHealth({
