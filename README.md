@@ -37,7 +37,7 @@ It never signs or submits a transaction and never asks for a secret key.
 | Event Viewer | Contract events with decoded topics and values, filtered by contract and ledger, with pagination | yes | yes | yes |
 | Account Inspector | Balances, signers, thresholds and flags from Horizon | yes | yes | yes |
 | RPC Health | Reachability, latest ledger and response time | yes | yes | yes |
-| Simulation | Read-only `invokeHostFunction` simulation with fees, resources, auth and events | no | yes | yes |
+| Simulation | Read-only `invokeHostFunction` dry run with return value, fees, resources, auth and events | yes | yes | yes |
 | Project Doctor | Checks Cargo manifests, contract layout and local toolchain | no | yes | files only |
 
 ## Quickstart
@@ -116,7 +116,6 @@ In a source checkout, replace `stellar-dev` with `node packages/cli/dist/stellar
 
 - **MCP server**: [`integrations/mcp`](integrations/mcp) exposes the inspection tools to MCP clients over stdio. Executable probes are disabled.
 - **GitHub Action**: [`integrations/github-action`](integrations/github-action) runs Project Doctor and annotates pull requests. CI uses it on [`examples/doctor-contract`](examples/doctor-contract).
-- **VS Code**: [`integrations/vscode`](integrations/vscode) is a foundation only, not a published extension.
 
 ## How it is built
 

@@ -16,4 +16,4 @@ A release is a separate maintainer decision. This checklist does not authorize o
 - [ ] Create release notes and tags only for artifacts actually released; never fabricate releases or contributor activity.
 - [ ] Update install instructions only after testing installation from the public registry.
 
-Apache 2.0 remains the license. Public issues and contribution readiness do not guarantee Drips acceptance. Keep the readiness report separate from release claims.
+Apache 2.0 remains the license.

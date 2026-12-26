@@ -7,9 +7,12 @@
 - Web: "Try an example" buttons, inline input validation with accessible error messages, copy buttons, decoded event topics and values, and "Load more" pagination in the Event Viewer.
 - Web: mainnet option on the Contract, Transaction, Event and RPC Health tools when an RPC URL is supplied.
 - Web: component and validation tests (25 tests), and CLI command tests for `explain`, `xdr decode` and `contract`.
+- Web: Simulation page (dry run a contract call and see return value, fees, resources and events), favicon and social metadata.
 - Core: Contract Inspector detects Stellar Asset Contracts (`executable: "stellar_asset"`).
 - Docs: screenshots, runnable example output and a rewritten README; current dependency audit.
 - CI: fails on critical dependency advisories.
+
+- Core: deterministic Account Inspector tests (mapping, 404, upstream failure, custom URL). Custom Horizon URLs are now validated like RPC URLs.
 
 ### Changed
 - Home page copy now describes what the tool does instead of internal phase status.
@@ -20,6 +23,9 @@
 - Contract Inspector failed with "Cannot destructure property 'length'" on Stellar Asset Contracts because it tried to fetch WASM that does not exist.
 - Re-enabled the RPC health tests that were skipped. The mock now uses a constructible class, which Vitest 5 requires.
 - The Event Viewer page showed raw base64 topics instead of decoded values.
+
+### Versions
+- CLI and the stellar package are now 0.1.0, matching core and diagnostics. The CLI's --version reads the exported version instead of a hard-coded string.
 
 ### Removed
 - Unused placeholder `packages/ui`. Shared components live in the web app.

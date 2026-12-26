@@ -1,21 +1,23 @@
 # Roadmap
 
-This is an engineering backlog, not a completion or delivery guarantee.
+This is an engineering backlog, not a delivery guarantee. The [public issue backlog](docs/CONTRIBUTOR_BACKLOG.md) is authoritative.
 
-## Implemented foundation
+## Available now
 
-- pnpm/Turbo monorepo and typed reusable packages.
-- CLI, six web tool pages, MCP server and Project Doctor Action.
-- XDR/account/RPC inspection, contract WASM identification, transaction diagnostics.
-- Read-only simulation and typed event decoding with pagination.
-- Manifest-aware Doctor and shared error explanations.
+- Web app, CLI, MCP server and GitHub Action built on shared packages.
+- Inspection: XDR, accounts, RPC health, contracts (WASM identity, Stellar Asset Contract detection, TTL), transactions, events with pagination.
+- Read-only simulation in the web app, CLI and MCP.
+- Project Doctor for Soroban manifests and layout, and a shared error registry.
 
-## Current contributor priorities
+## Next
 
-The [public issue backlog](CONTRIBUTING.md#finding-work) is authoritative. Important remaining areas include contract specifications/storage, metadata version coverage, event and simulation web interfaces, workspace-aware diagnostics, broader transport/CLI/browser tests and reliable release automation.
+1. Publish the CLI to npm and tag releases, after verifying packed tarballs install in a clean project.
+2. Contract specification extraction from WASM.
+3. Storage key and TTL inspection.
+4. Transaction metadata v4 and fee-bump inner results.
+5. Workspace-aware Project Doctor.
+6. Browser end-to-end tests and optional live-network smoke tests.
 
-Phase 0 established the foundation. Phase 1 delivered initial tools with limited coverage. Phase 2 was only partially implemented in the original reports; this pass adds simulation and repairs the integrations. It does not make all roadmap features complete.
+## Later
 
-## Future exploration
-
-VS Code integration, optional live-network smoke tests and richer contract diagnostics. Security scanning, performance recommendations and plugin APIs require separate designs and validation. No signing or transaction submission is planned in this work.
+A VS Code extension, richer contract diagnostics, and security or performance recommendations. These need separate designs. Signing and transaction submission are out of scope by design.
