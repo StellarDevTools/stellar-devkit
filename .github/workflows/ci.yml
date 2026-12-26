@@ -45,6 +45,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Audit (critical advisories fail the build)
+        run: pnpm audit --audit-level critical
+
   typecheck:
     name: Type Check
     runs-on: ubuntu-latest
