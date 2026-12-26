@@ -16,6 +16,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  openGraph: {
+    title: 'Stellar DevKit',
+    description:
+      'Read-only inspection and diagnostics for Stellar and Soroban. No wallet, no keys.',
+    type: 'website',
+  },
   title: {
     default: 'Stellar DevKit',
     template: '%s | Stellar DevKit',

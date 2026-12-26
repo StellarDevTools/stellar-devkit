@@ -43,6 +43,11 @@ export const TOOLS: ToolInfo[] = [
     href: '/tools/network',
   },
   {
+    title: 'Simulation',
+    description: 'Dry-run a contract call to see its return value, fees, resources and events without signing.',
+    href: '/tools/simulate',
+  },
+  {
     title: 'Project Doctor',
     description: 'Validate a local Soroban project\u2019s manifests and toolchain. Runs against local files, so it is only available from the CLI and GitHub Action.',
     href: '/tools',
