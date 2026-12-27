@@ -4,6 +4,7 @@
 
 ### Added
 - Web: visual redesign with a dark-first theme, an interactive 3D hero (three.js, loaded lazily and skipped when WebGL is unavailable), a looping terminal demo, scroll-reveal and staggered entrances, pointer-tracking 3D tilt cards, page transitions and an animated navigation indicator. All motion honors `prefers-reduced-motion`.
+- Web: mobile and tablet polish. Inputs use 16px text on phones (prevents iOS zoom on focus), buttons and chips have 44px touch targets, the hero and stats are compact on small screens, the tablet headline fits in three lines, and the 3D scene stops rendering while off-screen.
 - Web: shared header with navigation and a light/dark theme toggle, skip link, and a shared component set (`apps/web/src/components`) used by every tool page.
 - Web: "Try an example" buttons, inline input validation with accessible error messages, copy buttons, decoded event topics and values, and "Load more" pagination in the Event Viewer.
 - Web: mainnet option on the Contract, Transaction, Event and RPC Health tools when an RPC URL is supplied.

@@ -75,11 +75,12 @@ function Core({ reduceMotion }: { reduceMotion: boolean }) {
   );
 }
 
-export default function HeroScene({ reduceMotion }: { reduceMotion: boolean }) {
+export default function HeroScene({ reduceMotion, visible }: { reduceMotion: boolean; visible: boolean }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 6.2], fov: 45 }}
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
+      frameloop={visible ? 'always' : 'never'}
       gl={{ antialias: true, alpha: true }}
       aria-hidden="true"
     >

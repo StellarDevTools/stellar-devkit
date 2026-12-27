@@ -18,7 +18,7 @@ export function SiteHeader() {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="sticky top-0 z-20 border-b border-border/60 bg-background/70 backdrop-blur-xl"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <span
             aria-hidden="true"
@@ -26,11 +26,11 @@ export function SiteHeader() {
           />
           Stellar DevKit
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-1 text-sm">
+        <nav aria-label="Main" className="flex items-center gap-0.5 text-sm sm:gap-1">
           <Link
             href="/tools"
             aria-current={onTools ? 'page' : undefined}
-            className="relative rounded-md px-3 py-1.5 transition-colors hover:text-primary"
+            className="relative rounded-md px-2.5 py-2 transition-colors hover:text-primary sm:px-3 sm:py-1.5"
           >
             {onTools && (
               <motion.span
@@ -45,7 +45,7 @@ export function SiteHeader() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md px-3 py-1.5 transition-colors hover:text-primary"
+            className="rounded-md px-2.5 py-2 transition-colors hover:text-primary sm:px-3 sm:py-1.5"
           >
             GitHub
           </a>

@@ -10,7 +10,7 @@ import type {
 } from 'react';
 
 const controlClass =
-  'w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground ' +
+  'w-full rounded-md border bg-background px-3 py-2 text-base text-foreground sm:text-sm ' +
   'placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 ' +
   'focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60';
 
@@ -180,7 +180,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={
-        'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium ' +
+        'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium sm:min-h-0 ' +
         'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
         `focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 ${buttonVariants[variant]} ${className}`
       }
@@ -215,7 +215,7 @@ export function ExampleButtons({
           key={example.label}
           type="button"
           onClick={() => void example.onSelect()}
-          className="rounded-full border border-border px-3 py-1 text-xs hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-full border border-border px-3 py-2 text-xs hover:bg-secondary sm:py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {example.label}
         </button>

@@ -77,7 +77,7 @@ export function TerminalDemo() {
         <span className="h-3 w-3 rounded-full bg-green-400/80" />
         <span className="ml-3 font-mono text-xs text-white/50">stellar-dev</span>
       </div>
-      <div className="min-h-[11.5rem] p-4 font-mono text-[13px] leading-6 text-white/90">
+      <div className="min-h-[9.5rem] overflow-x-auto p-4 font-mono text-[12px] leading-6 sm:min-h-[11.5rem] sm:text-[13px] text-white/90">
         <p>
           <span className="text-cyan-300">$</span>{' '}
           <span className={typing ? 'cursor-blink' : ''}>{command}</span>

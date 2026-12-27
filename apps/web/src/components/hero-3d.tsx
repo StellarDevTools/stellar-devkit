@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
 // three.js is large, so load it only in the browser and after first paint.
@@ -20,16 +20,27 @@ function supportsWebGL(): boolean {
 export function Hero3D({ className = '' }: { className?: string }) {
   const reduce = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setEnabled(supportsWebGL());
   }, []);
 
+  // Stop rendering while the scene is scrolled out of view to save battery on phones.
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(Boolean(entry?.isIntersecting)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [enabled]);
+
   if (!enabled) return null;
 
   return (
-    <div className={className} aria-hidden="true">
-      <HeroScene reduceMotion={Boolean(reduce)} />
+    <div ref={ref} className={className} aria-hidden="true">
+      <HeroScene reduceMotion={Boolean(reduce)} visible={visible} />
     </div>
   );
 }

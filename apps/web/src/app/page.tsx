@@ -9,8 +9,8 @@ const FEATURED = ['/tools/transaction', '/tools/errors', '/tools/xdr', '/tools/s
 
 const STATS = [
   { value: '8', label: 'inspection tools' },
-  { value: '4', label: 'interfaces: web, CLI, MCP, Action' },
-  { value: '0', label: 'keys, wallets or sign-ups' },
+  { value: '4', label: 'interfaces' },
+  { value: '0', label: 'keys or sign-ups' },
 ];
 
 const STEPS = [
@@ -27,13 +27,13 @@ export default function HomePage() {
       <section className="relative isolate">
         <div className="aurora" />
         <div className="grid-fade absolute inset-0 -z-10" />
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-16 md:grid-cols-2 md:pt-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-12 md:grid-cols-2 md:gap-8 md:pt-24">
           <div className="space-y-6">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
               Read-only. No keys, ever.
             </p>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               See why your Stellar transaction <span className="text-gradient">failed</span>
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
@@ -57,23 +57,23 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <div className="relative h-[320px] md:h-[440px]">
+          <div className="relative -mt-2 h-[260px] sm:h-[340px] md:mt-0 md:h-[400px] lg:h-[440px]">
             <Hero3D className="absolute inset-0" />
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-24 px-4 pb-24">
+      <div className="mx-auto max-w-6xl space-y-16 px-4 pb-20 sm:space-y-24 sm:pb-24">
         <Reveal>
           <TerminalDemo />
         </Reveal>
 
         <Reveal>
-          <dl className="grid gap-6 text-center sm:grid-cols-3">
+          <dl className="grid grid-cols-3 gap-3 text-center sm:gap-6">
             {STATS.map((stat) => (
               <div key={stat.label}>
-                <dt className="text-gradient text-5xl font-bold">{stat.value}</dt>
-                <dd className="mt-1 text-sm text-muted-foreground">{stat.label}</dd>
+                <dt className="text-gradient text-4xl font-bold sm:text-5xl">{stat.value}</dt>
+                <dd className="mt-1 text-xs text-muted-foreground sm:text-sm">{stat.label}</dd>
               </div>
             ))}
           </dl>
